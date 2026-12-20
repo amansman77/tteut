@@ -40,34 +40,34 @@ export async function fetchDictionary(word: string): Promise<DictionaryResult | 
 
   try {
     const res = await fetch(`https://stdict.korean.go.kr/api/search.do?${params.toString()}`);
-    const text = await res.text();
-    if (!text || text.trim().length === 0) return null;
-
-    const data: StdictResponse = JSON.parse(text);
-    const items = data.channel.item;
-    if (!items || data.channel.total === 0) return null;
-
-    const itemList = Array.isArray(items) ? items : [items];
-    let hanja: string | null = null;
-
-    const definitions = itemList
-      .flatMap((item) => {
-        if (item.origin && !hanja) hanja = item.origin;
-        const senses = Array.isArray(item.sense) ? item.sense : [item.sense];
-        return senses
-          .filter((s) => s.type === "일반어" || s.type === "전문어")
-          .map((s) => `(${item.pos}) ${s.definition}`);
-      })
-      .slice(0, 2);
-
-    if (definitions.length === 0) return null;
-
-    return {
-      definitions,
-      hanja,
-      hanjaChars: hanja ? parseHanja(hanja) : [],
-    };
+    return parseDictionaryResponse(await res.text());
   } catch {
     return null;
   }
+}
+
+function formatDefinitions(item: StdictItem): string[] {
+  const senses = Array.isArray(item.sense) ? item.sense : [item.sense];
+  return senses
+    .filter((sense) => sense.type === "일반어" || sense.type === "전문어")
+    .map((sense) => `(${item.pos}) ${sense.definition}`);
+}
+
+function parseDictionaryResponse(text: string): DictionaryResult | null {
+  if (!text.trim()) return null;
+
+  const { channel }: StdictResponse = JSON.parse(text);
+  if (!channel.item || channel.total === 0) return null;
+
+  const items = Array.isArray(channel.item) ? channel.item : [channel.item];
+  const definitions = items.flatMap(formatDefinitions).slice(0, 2);
+  if (definitions.length === 0) return null;
+
+  // The first origin can come from an item outside the displayed definitions.
+  const hanja = items.find((item) => item.origin)?.origin ?? null;
+  return {
+    definitions,
+    hanja,
+    hanjaChars: hanja ? parseHanja(hanja) : [],
+  };
 }
