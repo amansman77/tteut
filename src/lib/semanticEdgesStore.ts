@@ -1,14 +1,9 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { getDB } from "./db";
 
 export interface SemanticEdge {
   word: string;
   reason: string;
   score: number;
-}
-
-async function getDB(): Promise<D1Database> {
-  const { env } = await getCloudflareContext({ async: true });
-  return env.DB;
 }
 
 export async function getRelatedWords(word: string): Promise<SemanticEdge[]> {
@@ -21,7 +16,7 @@ export async function getRelatedWords(word: string): Promise<SemanticEdge[]> {
        LIMIT 5`
     )
     .bind(word)
-    .all<{ word: string; reason: string; score: number }>();
+    .all<SemanticEdge>();
   return rows.results;
 }
 

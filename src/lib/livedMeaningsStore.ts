@@ -1,11 +1,6 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { getDB } from "./db";
 
 export type Entries = Record<string, string[]>;
-
-async function getDB(): Promise<D1Database> {
-  const { env } = await getCloudflareContext({ async: true });
-  return env.DB;
-}
 
 export async function getLivedMeanings(word: string): Promise<string[] | null> {
   const db = await getDB();
