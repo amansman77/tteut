@@ -246,6 +246,7 @@ export default function WordClient({ word, dictionary, lived, relatedWords, high
 
         {/* 홈 링크 */}
         <div className="text-center pt-4">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Preserve full-page navigation without prefetching home. */}
           <a href="/" className="text-sm text-gray-400 hover:text-gray-600 transition-colors">
             다른 단어 발견하기 →
           </a>
