@@ -1,0 +1,11 @@
+# 뜨읏
+
+> 뜨읏은 단어의 사전적 의미와 사람들이 삶에서 경험하고 기록한 ‘살아낸 뜻’을 함께 보여 주는 웹사이트입니다.
+> Tteut pairs dictionary definitions with meanings people have written from lived experience.
+
+단어를 검색해 두 가지 뜻을 함께 읽고, 자신의 살아낸 뜻을 남길 수 있습니다.
+
+## 뜨읏 이용하기
+
+- [뜨읏 홈](https://tteut.yetimates.com/): 살펴보고 싶은 단어를 검색할 수 있습니다.
+- [사랑](https://tteut.yetimates.com/word/%EC%82%AC%EB%9E%91): 홈에서 검색 예시로 제시하는 단어의 페이지입니다.

@@ -128,13 +128,29 @@ export default async function WordPage({ params, searchParams }: Props) {
     await notifyMissingWord(env.DISCORD_WEBHOOK_URL, word);
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: `${SITE_URL}/word/${encodeURIComponent(word)}`,
+    inLanguage: "ko",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
+
   return (
-    <WordClient
-      word={word}
-      dictionary={dictionary}
-      lived={lived}
-      relatedWords={relatedWords}
-      highlightId={highlightId}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <WordClient
+        word={word}
+        dictionary={dictionary}
+        lived={lived}
+        relatedWords={relatedWords}
+        highlightId={highlightId}
+      />
+    </>
   );
 }
