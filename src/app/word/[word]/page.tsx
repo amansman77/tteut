@@ -131,6 +131,8 @@ export default async function WordPage({ params, searchParams }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    name: word,
+    about: { "@type": "DefinedTerm", name: word },
     url: `${SITE_URL}/word/${encodeURIComponent(word)}`,
     inLanguage: "ko",
     isPartOf: { "@id": `${SITE_URL}/#website` },
